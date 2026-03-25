@@ -1,3 +1,0 @@
-# Karma-Cafe
-
-Just Demo
