@@ -1,0 +1,1529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Karma Cafe - Where every sip nourishes your soul">
+    <meta name="keywords" content="karma café, organic coffee, wellness café, mindfulness, sustainable coffee">
+    <meta name="author" content="Karma Cafe">
+    
+    <title>Karma Cafe | Mindful Coffee Experience</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #7C6F46;    /* Earthy gold/brown */
+            --secondary-color: #5A7D5A;  /* Sage green */
+            --accent-color: #D4B483;     /* Warm beige */
+            --dark-color: #2D2D2D;       /* Dark charcoal */
+            --light-color: #F8F5F0;      /* Cream */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+        
+        .serif-font {
+            font-family: 'Marcellus', serif;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+        
+        /* Header Styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: rgba(248, 245, 240, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(125, 111, 70, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .header.scrolled {
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+            padding: 10px 0;
+        }
+        
+        /* Hero Section with Background Image */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), 
+                              url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: -1;
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 15px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary:hover {
+            background-color: #6B5E3D;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(124, 111, 70, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            padding: 16px 40px;
+            border: 2px solid white;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 15px;
+            text-transform: uppercase;
+        }
+        
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--dark-color);
+            transform: translateY(-3px);
+        }
+        
+        /* Section Styles */
+        .section-padding {
+            padding: 120px 0;
+        }
+        
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+        
+        .section-title .subtitle {
+            color: var(--primary-color);
+            font-weight: 600;
+            letter-spacing: 3px;
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .section-title h2 {
+            font-family: 'Marcellus', serif;
+            font-size: 3.8rem;
+            color: var(--dark-color);
+            font-weight: 400;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+        
+        .title-divider {
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .title-divider::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+        }
+        
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(125, 111, 70, 0.1);
+        }
+        
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Feature Card */
+        .feature-card {
+            padding: 50px 40px;
+            text-align: center;
+            height: 100%;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--primary-color);
+            z-index: 2;
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: rgba(124, 111, 70, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: var(--primary-color);
+            font-size: 32px;
+        }
+        
+        /* Menu Card */
+        .menu-card {
+            position: relative;
+        }
+        
+        .menu-card .image-container {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .menu-card img {
+            transition: transform 0.6s ease;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .menu-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .price-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: white;
+            color: var(--primary-color);
+            padding: 10px 18px;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Gallery Masonry Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-rows: 200px;
+            grid-gap: 20px;
+            grid-auto-flow: dense;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 5px;
+        }
+        
+        .gallery-item:nth-child(4n+1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+        
+        .gallery-item:nth-child(2n) {
+            grid-row: span 2;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 25px;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        /* Testimonial Slider */
+        .testimonial-slider {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonial-item {
+            padding: 60px 40px;
+            text-align: center;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .testimonial-item::before {
+            content: '"';
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            font-size: 80px;
+            color: var(--primary-color);
+            opacity: 0.2;
+            font-family: serif;
+            line-height: 1;
+        }
+        
+        .customer-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            overflow: hidden;
+            border: 3px solid rgba(124, 111, 70, 0.2);
+        }
+        
+        /* Stats Counter */
+        .stats-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1498804103079-a6351b050096?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .stat-number {
+            font-family: 'Marcellus', serif;
+            font-size: 4rem;
+            font-weight: 400;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+        
+        /* Contact Form */
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 18px 20px;
+            border: 1px solid rgba(125, 111, 70, 0.2);
+            background-color: white;
+            border-radius: 2px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(124, 111, 70, 0.1);
+        }
+        
+        /* Opening Hours */
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(125, 111, 70, 0.1);
+        }
+        
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+        }
+        
+        .footer-logo {
+            font-family: 'Marcellus', serif;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .section-padding {
+                padding: 80px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 3rem;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .gallery-item:nth-child(4n+1),
+            .gallery-item:nth-child(2n) {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .btn-primary, .btn-secondary {
+                padding: 14px 30px;
+                font-size: 14px;
+            }
+            
+            .stat-number {
+                font-size: 3rem;
+            }
+        }
+        
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Indian Rupee Symbol */
+        .rupee::before {
+            content: '₹';
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Price Badge */
+        .price-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: rgba(124, 111, 70, 0.1);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container mx-auto px-6 py-5">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: var(--primary-color);">
+                        <i class="fas fa-leaf text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="text-3xl serif-font font-bold" style="color: var(--primary-color);">
+                            Karma
+                        </div>
+                        <div class="text-xs uppercase tracking-widest" style="color: var(--dark-color);">Cafe</div>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-12">
+                    <a href="#home" class="text-sm font-medium hover:text-primary transition-colors" style="color: var(--primary-color);">HOME</a>
+                    <a href="#about" class="text-sm font-medium text-gray-600 hover:text-primary transition-colors">ABOUT</a>
+                    <a href="#menu" class="text-sm font-medium text-gray-600 hover:text-primary transition-colors">MENU</a>
+                    <a href="#features" class="text-sm font-medium text-gray-600 hover:text-primary transition-colors">FEATURES</a>
+                    <a href="#gallery" class="text-sm font-medium text-gray-600 hover:text-primary transition-colors">GALLERY</a>
+                    <a href="#contact" class="text-sm font-medium text-gray-600 hover:text-primary transition-colors">CONTACT</a>
+                    <button class="btn-primary">RESERVATIONS</button>
+                </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-2xl">
+                    <i class="fas fa-bars" style="color: var(--primary-color);"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="lg:hidden hidden mt-6 pb-4 border-t border-gray-100 pt-6">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home" class="text-sm font-medium py-2" style="color: var(--primary-color);">HOME</a>
+                    <a href="#about" class="text-sm font-medium text-gray-600 py-2">ABOUT</a>
+                    <a href="#menu" class="text-sm font-medium text-gray-600 py-2">MENU</a>
+                    <a href="#features" class="text-sm font-medium text-gray-600 py-2">FEATURES</a>
+                    <a href="#gallery" class="text-sm font-medium text-gray-600 py-2">GALLERY</a>
+                    <a href="#contact" class="text-sm font-medium text-gray-600 py-2">CONTACT</a>
+                    <button class="btn-primary w-full">RESERVATIONS</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Background Image -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="hero-content text-center text-white max-w-4xl mx-auto">
+                <div class="mb-8">
+                    <span class="text-white/90 text-sm tracking-widest">EST. 2018</span>
+                </div>
+                
+                <h1 class="serif-font text-6xl md:text-7xl font-normal mb-8 leading-tight">
+                    Where Every Sip<br>
+                    <span class="font-bold" style="color: var(--accent-color);">Nourishes Your Soul</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-white/95 mb-12 max-w-3xl mx-auto leading-relaxed">
+                    Experience mindful coffee crafted from ethically-sourced beans in a sanctuary designed for connection and tranquility.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <button class="btn-secondary">
+                        <i class="fas fa-mug-hot mr-3"></i> EXPLORE MENU
+                    </button>
+                    <button class="btn-primary">
+                        <i class="fas fa-calendar-alt mr-3"></i> BOOK EXPERIENCE
+                    </button>
+                </div>
+                
+                <!-- Scroll Indicator -->
+                <div class="mt-20">
+                    <a href="#about" class="scroll-indicator">
+                        <i class="fas fa-chevron-down text-white/70 text-xl animate-bounce"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding bg-white">
+        <div class="container mx-auto px-6">
+            <div class="section-title fade-in">
+                <div class="subtitle">Our Philosophy</div>
+                <h2>The Art of Mindful Coffee</h2>
+                <div class="title-divider"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in">
+                    <h3 class="text-3xl serif-font mb-8" style="color: var(--primary-color);">
+                        More Than a Café,<br>A Sanctuary
+                    </h3>
+                    
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        At Karma Cafe, we believe that coffee should be an experience that nourishes both body and soul. 
+                        Each bean is carefully selected from sustainable farms, and every cup is brewed with intention.
+                    </p>
+                    
+                    <p class="text-gray-600 mb-10 leading-relaxed">
+                        Our space is designed to be a haven from the hustle of daily life—a place where you can reconnect 
+                        with yourself, engage in meaningful conversation, or simply enjoy a moment of peace.
+                    </p>
+                    
+                    <div class="flex items-center">
+                        <div class="w-16 h-16 rounded-full overflow-hidden mr-6">
+                            <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                                 alt="Founder"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg">Maya Sharma</h4>
+                            <p class="text-gray-500">Founder & Vision Keeper</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative fade-in">
+                    <div class="card overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Karma Cafe Interior"
+                             class="w-full h-[500px] object-cover">
+                    </div>
+                    
+                    <!-- Decorative Element -->
+                    <div class="absolute -bottom-6 -left-6 w-40 h-40 border-2" style="border-color: var(--primary-color);"></div>
+                    <div class="absolute -top-6 -right-6 w-32 h-32 border-2" style="border-color: var(--accent-color);"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section-padding" style="background-color: #F9F7F2;">
+        <div class="container mx-auto px-6">
+            <div class="section-title fade-in">
+                <div class="subtitle">What Makes Us Unique</div>
+                <h2>Our Guiding Principles</h2>
+                <div class="title-divider"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="card feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 serif-font">Ethically Sourced</h3>
+                    <p class="text-gray-600">
+                        We partner directly with farmers who practice sustainable, regenerative agriculture, ensuring fair wages and environmental stewardship.
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="card feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 serif-font">Mindfully Prepared</h3>
+                    <p class="text-gray-600">
+                        Every beverage is crafted with intention, from bean selection to brewing, creating a truly mindful coffee experience.
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="card feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 serif-font">Community Focused</h3>
+                    <p class="text-gray-600">
+                        We're more than a café—we're a community hub hosting workshops, meditation sessions, and cultural events.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section-padding bg-white">
+        <div class="container mx-auto px-6">
+            <div class="section-title fade-in">
+                <div class="subtitle">Signature Creations</div>
+                <h2>Mindful Menu</h2>
+                <div class="title-divider"></div>
+            </div>
+            
+            <div class="mb-12 text-center max-w-3xl mx-auto fade-in">
+                <p class="text-gray-600 text-lg">
+                    Our menu is thoughtfully curated with organic, locally-sourced ingredients. 
+                    Each item tells a story of sustainability and flavor.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- Menu Item 1 -->
+                <div class="card menu-card fade-in">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Golden Turmeric Latte">
+                        <div class="price-tag">
+                            <span class="rupee"></span> 225
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-3 serif-font">Golden Turmeric Latte</h3>
+                        <p class="text-gray-600 mb-6">
+                            Organic turmeric, ginger, black pepper, cinnamon, and oat milk. Anti-inflammatory and warming.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <button class="text-sm font-medium hover:opacity-70 transition-opacity" style="color: var(--primary-color);">
+                                ADD TO ORDER <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                            <span class="text-sm text-gray-500">Vegan • Gluten-Free</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 2 -->
+                <div class="card menu-card fade-in">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Karma Chai">
+                        <div class="price-tag">
+                            <span class="rupee"></span> 180
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-3 serif-font">Karma Masala Chai</h3>
+                        <p class="text-gray-600 mb-6">
+                            House-made chai blend with organic spices, black tea, and your choice of milk.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <button class="text-sm font-medium hover:opacity-70 transition-opacity" style="color: var(--primary-color);">
+                                ADD TO ORDER <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                            <span class="text-sm text-gray-500">Organic • House Blend</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 3 -->
+                <div class="card menu-card fade-in">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Zen Buddha Bowl">
+                        <div class="price-tag">
+                            <span class="rupee"></span> 425
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-3 serif-font">Zen Buddha Bowl</h3>
+                        <p class="text-gray-600 mb-6">
+                            Quinoa, roasted vegetables, avocado, sprouts, and our signature tahini dressing.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <button class="text-sm font-medium hover:opacity-70 transition-opacity" style="color: var(--primary-color);">
+                                ADD TO ORDER <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                            <span class="text-sm text-gray-500">Vegan • Gluten-Free</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 4 -->
+                <div class="card menu-card fade-in">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Specialty Coffee">
+                        <div class="price-tag">
+                            <span class="rupee"></span> 250
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-3 serif-font">Single Origin Pour Over</h3>
+                        <p class="text-gray-600 mb-6">
+                            Ethiopian Yirgacheffe beans with notes of bergamot, jasmine, and dark chocolate.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <button class="text-sm font-medium hover:opacity-70 transition-opacity" style="color: var(--primary-color);">
+                                ADD TO ORDER <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                            <span class="text-sm text-gray-500">Single Origin • Light Roast</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 5 -->
+                <div class="card menu-card fade-in">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Avocado Toast">
+                        <div class="price-tag">
+                            <span class="rupee"></span> 320
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-3 serif-font">Avocado Toast Deluxe</h3>
+                        <p class="text-gray-600 mb-6">
+                            Sourdough bread, smashed avocado, cherry tomatoes, microgreens, and chili flakes.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <button class="text-sm font-medium hover:opacity-70 transition-opacity" style="color: var(--primary-color);">
+                                ADD TO ORDER <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                            <span class="text-sm text-gray-500">Vegetarian • House Made</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 6 -->
+                <div class="card menu-card fade-in">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Chocolate Cake">
+                        <div class="price-tag">
+                            <span class="rupee"></span> 280
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-3 serif-font">Flourless Chocolate Cake</h3>
+                        <p class="text-gray-600 mb-6">
+                            Rich, dense chocolate cake made with almond flour, served with berry compote.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <button class="text-sm font-medium hover:opacity-70 transition-opacity" style="color: var(--primary-color);">
+                                ADD TO ORDER <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                            <span class="text-sm text-gray-500">Gluten-Free • Organic</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Price Table -->
+            <div class="mt-16 fade-in">
+                <div class="card p-8">
+                    <h3 class="text-2xl serif-font font-semibold mb-6 text-center" style="color: var(--primary-color);">
+                        <i class="fas fa-coins mr-3"></i> Complete Price List (INR)
+                    </h3>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b" style="border-color: rgba(125, 111, 70, 0.2);">
+                                    <th class="text-left py-4 px-4 font-semibold" style="color: var(--primary-color);">Category</th>
+                                    <th class="text-left py-4 px-4 font-semibold" style="color: var(--primary-color);">Item</th>
+                                    <th class="text-left py-4 px-4 font-semibold" style="color: var(--primary-color);">Price</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b" style="border-color: rgba(125, 111, 70, 0.1);">
+                                    <td class="py-4 px-4 font-medium">Hot Beverages</td>
+                                    <td class="py-4 px-4">Golden Turmeric Latte</td>
+                                    <td class="py-4 px-4"><span class="rupee"></span> 225</td>
+                                </tr>
+                                <tr class="border-b" style="border-color: rgba(125, 111, 70, 0.1);">
+                                    <td class="py-4 px-4"></td>
+                                    <td class="py-4 px-4">Karma Masala Chai</td>
+                                    <td class="py-4 px-4"><span class="rupee"></span> 180</td>
+                                </tr>
+                                <tr class="border-b" style="border-color: rgba(125, 111, 70, 0.1);">
+                                    <td class="py-4 px-4"></td>
+                                    <td class="py-4 px-4">Single Origin Pour Over</td>
+                                    <td class="py-4 px-4"><span class="rupee"></span> 250</td>
+                                </tr>
+                                <tr class="border-b" style="border-color: rgba(125, 111, 70, 0.1);">
+                                    <td class="py-4 px-4 font-medium">Food</td>
+                                    <td class="py-4 px-4">Zen Buddha Bowl</td>
+                                    <td class="py-4 px-4"><span class="rupee"></span> 425</td>
+                                </tr>
+                                <tr class="border-b" style="border-color: rgba(125, 111, 70, 0.1);">
+                                    <td class="py-4 px-4"></td>
+                                    <td class="py-4 px-4">Avocado Toast Deluxe</td>
+                                    <td class="py-4 px-4"><span class="rupee"></span> 320</td>
+                                </tr>
+                                <tr class="border-b" style="border-color: rgba(125, 111, 70, 0.1);">
+                                    <td class="py-4 px-4"></td>
+                                    <td class="py-4 px-4">Flourless Chocolate Cake</td>
+                                    <td class="py-4 px-4"><span class="rupee"></span> 280</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4 font-medium">Cold Beverages</td>
+                                    <td class="py-4 px-4">Iced Matcha Latte</td>
+                                    <td class="py-4 px-4"><span class="rupee"></span> 240</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="mt-8 text-center text-sm text-gray-500">
+                        <p><i class="fas fa-info-circle mr-2"></i> All prices inclusive of GST. 10% service charge applicable.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 fade-in">
+                <button class="btn-primary">
+                    <i class="fas fa-book-open mr-3"></i> VIEW FULL MENU
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section section-padding">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Stat 1 -->
+                <div class="stat-item fade-in">
+                    <div class="stat-number">100%</div>
+                    <div class="text-white/80 uppercase tracking-widest text-sm">Organic Ingredients</div>
+                </div>
+                
+                <!-- Stat 2 -->
+                <div class="stat-item fade-in">
+                    <div class="stat-number">50+</div>
+                    <div class="text-white/80 uppercase tracking-widest text-sm">Happy Farmers</div>
+                </div>
+                
+                <!-- Stat 3 -->
+                <div class="stat-item fade-in">
+                    <div class="stat-number">5K+</div>
+                    <div class="text-white/80 uppercase tracking-widest text-sm">Cups Served Monthly</div>
+                </div>
+                
+                <!-- Stat 4 -->
+                <div class="stat-item fade-in">
+                    <div class="stat-number">5</div>
+                    <div class="text-white/80 uppercase tracking-widest text-sm">Years of Service</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section-padding bg-white">
+        <div class="container mx-auto px-6">
+            <div class="section-title fade-in">
+                <div class="subtitle">Our Space</div>
+                <h2>Gallery</h2>
+                <div class="title-divider"></div>
+            </div>
+            
+            <div class="gallery-grid fade-in">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Cafe Interior">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Main Lounge</h3>
+                            <p class="text-white/80">Our spacious seating area</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Coffee Making">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Coffee Bar</h3>
+                            <p class="text-white/80">Expert baristas at work</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Coffee Beans">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Fresh Beans</h3>
+                            <p class="text-white/80">Ethically sourced coffee</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Cafe Interior">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Reading Nook</h3>
+                            <p class="text-white/80">Cozy corner for reading</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Coffee Preparation">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Brewing Station</h3>
+                            <p class="text-white/80">Precision brewing methods</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section-padding" style="background-color: #F9F7F2;">
+        <div class="container mx-auto px-6">
+            <div class="section-title fade-in">
+                <div class="subtitle">Community Love</div>
+                <h2>What Our Guests Say</h2>
+                <div class="title-divider"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="card testimonial-item fade-in">
+                    <div class="customer-img">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Customer">
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Sarah M.</h4>
+                    <div class="mb-6">
+                        <span style="color: var(--accent-color);">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </span>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "Karma Cafe is my sanctuary. The coffee is exceptional, but it's the atmosphere that keeps me coming back. 
+                        It feels like home."
+                    </p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="card testimonial-item fade-in">
+                    <div class="customer-img">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Customer">
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">James L.</h4>
+                    <div class="mb-6">
+                        <span style="color: var(--accent-color);">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </span>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "The turmeric latte changed my life! I love knowing that my coffee habit is actually supporting 
+                        sustainable farming practices."
+                    </p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="card testimonial-item fade-in">
+                    <div class="customer-img">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Customer">
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Priya K.</h4>
+                    <div class="mb-6">
+                        <span style="color: var(--accent-color);">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </span>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "As a yoga teacher, I appreciate spaces that nourish both body and soul. Karma Cafe does exactly that. 
+                        Their events are always inspiring."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="section-title fade-in">
+                    <div class="subtitle">Visit Us</div>
+                    <h2>Connect With Our Community</h2>
+                    <div class="title-divider"></div>
+                </div>
+                
+                <div class="grid lg:grid-cols-3 gap-12">
+                    <!-- Contact Info -->
+                    <div class="fade-in">
+                        <h3 class="text-2xl serif-font font-semibold mb-8" style="color: var(--primary-color);">
+                            <i class="fas fa-map-marker-alt mr-3"></i> Find Our Sanctuary
+                        </h3>
+                        
+                        <div class="space-y-8 mb-12">
+                            <div class="flex items-start">
+                                <div class="mr-4 mt-1">
+                                    <i class="fas fa-map-pin" style="color: var(--primary-color);"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold mb-2">Location</h4>
+                                    <p class="text-gray-600">123 Harmony Lane, Bandra West<br>Mumbai, Maharashtra 400050</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="mr-4 mt-1">
+                                    <i class="fas fa-clock" style="color: var(--primary-color);"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold mb-2">Opening Hours</h4>
+                                    <ul class="hours-list">
+                                        <li><span>Monday - Friday</span> <span style="color: var(--primary-color);">7am - 9pm</span></li>
+                                        <li><span>Saturday</span> <span style="color: var(--primary-color);">8am - 10pm</span></li>
+                                        <li><span>Sunday</span> <span style="color: var(--primary-color);">8am - 8pm</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="mr-4 mt-1">
+                                    <i class="fas fa-phone" style="color: var(--primary-color);"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold mb-2">Contact</h4>
+                                    <p class="text-gray-600">
+                                        Phone: +91 22 2645 6789<br>
+                                        WhatsApp: +91 98765 43210<br>
+                                        Email: connect@karmacafe.com
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Social Media -->
+                        <div>
+                            <h4 class="text-lg font-bold mb-4">Follow Our Journey</h4>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Reservation Form -->
+                    <div class="lg:col-span-2 fade-in">
+                        <div class="card p-10">
+                            <h3 class="text-2xl serif-font font-semibold mb-6" style="color: var(--primary-color);">
+                                <i class="fas fa-calendar-alt mr-3"></i> Make a Reservation
+                            </h3>
+                            
+                            <form id="reservationForm" class="space-y-6">
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div class="form-group">
+                                        <input type="text" 
+                                               placeholder="Full Name"
+                                               class="form-control" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <input type="tel" 
+                                               placeholder="Phone Number"
+                                               class="form-control" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div class="form-group">
+                                        <input type="date" 
+                                               class="form-control" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <select class="form-control" required>
+                                            <option value="">Select Time</option>
+                                            <option value="09:00">9:00 AM</option>
+                                            <option value="11:00">11:00 AM</option>
+                                            <option value="14:00">2:00 PM</option>
+                                            <option value="16:00">4:00 PM</option>
+                                            <option value="18:00">6:00 PM</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <select class="form-control" required>
+                                        <option value="">Number of Guests</option>
+                                        <option value="1">1 Person</option>
+                                        <option value="2">2 People</option>
+                                        <option value="3">3 People</option>
+                                        <option value="4">4 People</option>
+                                        <option value="5+">5+ People</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <textarea rows="4" 
+                                              placeholder="Special Requests (Dietary restrictions, occasion, etc.)"
+                                              class="form-control"></textarea>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="indian" class="mr-3">
+                                    <label for="indian" class="text-sm text-gray-600">
+                                        I confirm that all guests are Indian residents (for GST purposes)
+                                    </label>
+                                </div>
+                                
+                                <button type="submit" class="btn-primary w-full">
+                                    <i class="fas fa-paper-plane mr-3"></i> SEND RESERVATION REQUEST
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer section-padding">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-4 gap-12 mb-16">
+                <!-- Logo & Description -->
+                <div>
+                    <div class="footer-logo">Karma</div>
+                    <p class="text-white/70 mb-8 max-w-xs">
+                        A sanctuary where coffee becomes meditation, and every sip carries positive energy. 
+                        Join our community focused on wellness, sustainability, and connection.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-8 uppercase tracking-widest">Explore</h3>
+                    <ul class="space-y-4">
+                        <li><a href="#home" class="text-white/70 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-white/70 hover:text-white transition-colors">Our Story</a></li>
+                        <li><a href="#menu" class="text-white/70 hover:text-white transition-colors">Menu</a></li>
+                        <li><a href="#features" class="text-white/70 hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#gallery" class="text-white/70 hover:text-white transition-colors">Gallery</a></li>
+                        <li><a href="#contact" class="text-white/70 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Opening Hours -->
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-8 uppercase tracking-widest">Hours</h3>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between text-white/70">
+                            <span>Monday - Friday</span>
+                            <span>7am - 9pm</span>
+                        </li>
+                        <li class="flex justify-between text-white/70">
+                            <span>Saturday</span>
+                            <span>8am - 10pm</span>
+                        </li>
+                        <li class="flex justify-between text-white/70">
+                            <span>Sunday</span>
+                            <span>8am - 8pm</span>
+                        </li>
+                        <li class="mt-6 pt-6 border-t border-white/10 text-white/50 text-sm">
+                            Meditation hours: 7am-8am daily
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-8 uppercase tracking-widest">Stay Connected</h3>
+                    <p class="text-white/70 mb-6">
+                        Subscribe to our newsletter for updates on events, new menu items, and wellness tips.
+                    </p>
+                    <div class="flex">
+                        <input type="email" 
+                               placeholder="Your email"
+                               class="px-5 py-4 bg-white/10 border border-white/20 rounded-l focus:outline-none focus:border-accent flex-grow text-white">
+                        <button class="px-6 py-4 rounded-r font-medium" style="background-color: var(--primary-color); color: white;">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="mb-6 md:mb-0">
+                        <p class="text-white/50 text-sm">
+                            © 2024 Karma Cafe. All rights reserved.
+                        </p>
+                        <p class="text-white/50 text-xs mt-1">
+                            GST No: 27AAECK1234M1Z5
+                        </p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <p class="text-white/50 text-sm">
+                            <i class="fas fa-rupee-sign mr-1"></i> All prices in Indian Rupees (INR)
+                        </p>
+                    </div>
+                    
+                    <div class="mt-6 md:mt-0">
+                        <p class="text-white/50 text-sm">
+                            <i class="fas fa-leaf mr-2"></i> Supporting sustainable farming since 2018
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Fade-in animation on scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        });
+        
+        // Initialize fade-in elements on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        });
+        
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // Form Submission
+        const reservationForm = document.getElementById('reservationForm');
+        if (reservationForm) {
+            reservationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Get form values
+                const name = reservationForm.querySelector('input[type="text"]').value;
+                const phone = reservationForm.querySelector('input[type="tel"]').value;
+                
+                if (!name || !phone) {
+                    alert('Please fill in all required fields.');
+                    return;
+                }
+                
+                // Validate Indian phone number
+                const phoneRegex = /^[6-9]\d{9}$/;
+                if (!phoneRegex.test(phone.replace(/\D/g, ''))) {
+                    alert('Please enter a valid Indian phone number.');
+                    return;
+                }
+                
+                // Success message with sweet alert style
+                const successMsg = document.createElement('div');
+                successMsg.innerHTML = `
+                    <div style="position: fixed; top: 20px; right: 20px; background: var(--primary-color); color: white; padding: 20px; border-radius: 5px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 9999;">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        Thank you, ${name}! Your reservation request has been received. We'll contact you at ${phone}.
+                    </div>
+                `;
+                document.body.appendChild(successMsg);
+                
+                // Remove message after 5 seconds
+                setTimeout(() => {
+                    successMsg.remove();
+                }, 5000);
+                
+                // Reset form
+                reservationForm.reset();
+                
+                // Set minimum date for reservation form to today
+                const dateInput = reservationForm.querySelector('input[type="date"]');
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('min', today);
+            });
+        }
+        
+        // Set minimum date for reservation form to today
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.querySelector('input[type="date"]');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('min', today);
+            }
+        });
+        
+        // Add hover effect to cards
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.4s ease';
+            });
+        });
+        
+        // Add Indian rupee symbol to all price elements
+        document.addEventListener('DOMContentLoaded', () => {
+            // This will add ₹ symbol to all elements with class 'rupee'
+            const rupeeElements = document.querySelectorAll('.rupee');
+            rupeeElements.forEach(el => {
+                el.textContent = '₹';
+            });
+        });
+    </script>
+</body>
+</html>
